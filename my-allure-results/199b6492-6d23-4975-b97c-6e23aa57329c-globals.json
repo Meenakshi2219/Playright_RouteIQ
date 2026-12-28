@@ -1,0 +1,1 @@
+{"attachments":[],"errors":[{"message":"BeforeEach Hooks failed: TypeError: _HubPage.HubPage is not a constructor","trace":"TypeError: _HubPage.HubPage is not a constructor\n    at Object.<anonymous> (D:\\Playwright - RouteIQ-Git\\steps\\hub.spec.js:15:13)","status":"broken","timestamp":1798000932849}]}

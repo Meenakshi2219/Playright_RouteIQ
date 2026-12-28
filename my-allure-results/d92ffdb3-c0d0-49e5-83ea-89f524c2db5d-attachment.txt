@@ -1,0 +1,35 @@
+selected Custom Fleet {
+  '20-35 Vehicles': 'oklab(0.550505 -0.0254557 -0.214434 / 0.512435)',
+  '36-50 Vehicles': 'oklab(0.550505 -0.0254557 -0.214434 / 0.3)',
+  'Custom Fleet': 'oklab(0.500663 -0.0244951 -0.205326 / 0.944851)'
+}
+selected Custom Fleet {
+  '20-35 Vehicles': 'oklab(0.550505 -0.0254557 -0.214434 / 0.422652)',
+  '36-50 Vehicles': 'oklab(0.550505 -0.0254557 -0.214434 / 0.3)',
+  'Custom Fleet': 'oklab(0.514538 -0.0247625 -0.207861 / 0.771348)'
+}
+selected Custom Fleet {
+  '20-35 Vehicles': 'rgb(40, 100, 237)',
+  '36-50 Vehicles': 'oklab(0.550505 -0.0254557 -0.214434 / 0.3)',
+  'Custom Fleet': 'oklab(0.550505 -0.0254557 -0.214434 / 0.5)'
+}
+selected Custom Fleet {
+  '20-35 Vehicles': 'rgb(40, 100, 237)',
+  '36-50 Vehicles': 'oklab(0.550505 -0.0254557 -0.214434 / 0.3)',
+  'Custom Fleet': 'oklab(0.550505 -0.0254557 -0.214434 / 0.5)'
+}
+selected Custom Fleet {
+  '20-35 Vehicles': 'rgb(40, 100, 237)',
+  '36-50 Vehicles': 'oklab(0.550505 -0.0254557 -0.214434 / 0.3)',
+  'Custom Fleet': 'oklab(0.550505 -0.0254557 -0.214434 / 0.5)'
+}
+selected Custom Fleet {
+  '20-35 Vehicles': 'rgb(40, 100, 237)',
+  '36-50 Vehicles': 'oklab(0.550505 -0.0254557 -0.214434 / 0.3)',
+  'Custom Fleet': 'oklab(0.550505 -0.0254557 -0.214434 / 0.5)'
+}
+selected Custom Fleet {
+  '20-35 Vehicles': 'rgb(40, 100, 237)',
+  '36-50 Vehicles': 'oklab(0.550505 -0.0254557 -0.214434 / 0.3)',
+  'Custom Fleet': 'oklab(0.550505 -0.0254557 -0.214434 / 0.5)'
+}

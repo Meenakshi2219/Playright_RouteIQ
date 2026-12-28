@@ -1,0 +1,5 @@
+selected 20-35 Vehicles {
+  '20-35 Vehicles': 'rgb(32, 90, 221)',
+  '36-50 Vehicles': 'oklab(0.550505 -0.0254557 -0.214434 / 0.3)',
+  'Custom Fleet': 'oklab(0.550505 -0.0254557 -0.214434 / 0.3)'
+}
