@@ -1,0 +1,1 @@
+SAVE; 400 https://dpi2n8geyjp6x.cloudfront.net/api/users/createuser {"success":false,"message":"\"role\" must be one of [DISPATCHER, FLEET_MANAGER, DRIVER, ORG_ADMIN], \"role\" is not allowed to be empty"}

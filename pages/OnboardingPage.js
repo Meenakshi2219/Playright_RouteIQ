@@ -19,6 +19,9 @@ export class OnboardingPage extends BasePage {
         this.postalCode = page.locator('//input[@name="postalCode"]')
         this.timezone = page.locator('//select[@name="timezone"]')
         this.hours = page.locator('//input[@name="operatingHours"]')
+        this.userHeading=page.getByRole('heading',{name:'Add your team'})
+        this.toUserBtn=page.getByRole('button',{name:/continue to users/i})
+         this.roleheading = page.getByRole('heading', { name: 'RBAC Security Specification & Role Matrix' });
 
         
         this.fields = {
@@ -105,7 +108,7 @@ export class OnboardingPage extends BasePage {
             await this.page.waitForURL(/onboard/i);
         }
         const fleetHeading=this.page.getByRole('heading',{name:/configure your fleet/i});
-        await this.heading.or(fleetHeading).first().waitFor({state:'visible'});
+        await this.heading.or(fleetHeading).or(this.userHeading).or(this.roleheading).first().waitFor({state:'visible'});
     }
 
     async enterField(field,value){
@@ -133,5 +136,17 @@ export class OnboardingPage extends BasePage {
         await this.clickElement(this.continueButton);
     }
 
-
+    async getCurrentStep(){
+     await this.userHeading.or(this.toUserBtn).or(this.continueButton).first().waitFor();
+     if(await this.userHeading.isVisible())return 'users';
+     if(await this.toUserBtn.isVisible())return 'fleet';
+     return 'organization';
+    } 
+ async goToUsers(){
+    if((await this.getCurrentStep())==='organization')await this.continueButton.click();
+    await this. toUserBtn.or(this.userHeading).first().waitFor();
+    if(await this.userHeading.isVisible()) return ;
+    await this.toUserBtn.click();
+    await this.userHeading.waitFor();
+ }
 }

@@ -4,8 +4,7 @@ import { HubPage } from "../pages/HubPage";
 import { LoginPage } from "../pages/LoginPage";
 import {expect} from '@playwright/test';
 
-// Login, launch button and "login page should be displayed" steps
-// are reused from login.spec.js and hub.spec.js
+
 const { When, Then, Before } = createBdd();
 
 /** @type {OnboardingPage} */
@@ -14,7 +13,7 @@ let hubPage;
 let loginPage;
 
 
-Before({tags:'@hub or @onboarding or @fleet'}, async ({ page }) => {
+Before({tags:'@hub or @onboarding or @fleet or @users or @roles'}, async ({ page }) => {
   onboardingPage = new OnboardingPage(page);
     hubPage = new HubPage(page);
     loginPage=new LoginPage(page);

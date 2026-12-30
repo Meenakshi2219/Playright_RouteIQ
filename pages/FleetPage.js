@@ -1,6 +1,7 @@
 const { expect } = require('@playwright/test');
 const { faker } = require('@faker-js/faker');
 const fs=require('fs');
+const{verifyCSVDownload}=require('../utils/downloadUtils');
  
 const TIERS = ['20-35 Vehicles', '36-50 Vehicles', 'Custom Fleet'];
  
@@ -188,15 +189,34 @@ class FleetPage {
   async verifyImportMessage(message){
     await expect(this.page.getByText(message)).toBeVisible();
   }
-async downloadTemplate(){
-  const downloadtemp=this.page.waitForEvent('download');
-  await this.downloadTemplateBtn.click();
-  this.download=await downloadtemp;
-}
+
+  async clickdownload(){
+    const downloadPromise=this.page.waitForEvent('download');
+    await this.downloadTemplateBtn.click();
+    this.download=await downloadPromise;
+  }
+ 
+
 
 async verifyTemplateDownloaded(){
-  expect(this.download.suggestedFilename()).toMatch(/\.csv$/i);
+ await verifyCSVDownload(this.download);
  
+}
+
+async reachFleetStep(){
+  const fleetHeading=this.page.getByRole('heading',{name:/configure your fleet/i});
+  const userHeading=this.page.getByRole('heading',{name:'Add your team'});
+  const roleHeading=this.page.getByRole('heading',{name:/RBAC Security/i});
+  const orgBtn=this.page.getByRole('button',{name:/^continue(?! (users\role))/i});
+
+  await expect(fleetHeading.or(userHeading).or(roleHeading).or(orgBtn).first()).toBeVisible({timeout:15000});
+  if (await userHeading.or(roleHeading).isVisible()){
+    await this.page.getByText('Fleet',{exact:true}).click();
+
+  } else if (await orgBtn.isVisible()){
+    await orgBtn.click();
+  }
+  await expect(fleetHeading).toBeVisible();
 }
 }
 module.exports=FleetPage;

@@ -49,7 +49,7 @@ And the following fields should be displayed
 Scenario Outline: Add a vehicle with valid details
 Given the user has completed the organization step
 When the user clicks "Add vehicle"
-And the user enters registration plate"<plate>"
+And the user enters registration plate "<plate>"
 And the user selects fuel type "<fuel>"
 And the user enters model "<model>"
 And the user enters payload capacity "<payload>"
@@ -77,7 +77,7 @@ Then all the text should be empty
 Scenario Outline: Add a vehicle with invalid details
 Given the user has completed the organization step
 When the user clicks "Add vehicle"
-And the user enters registration plate"<plate>"
+And the user enters registration plate "<plate>"
 And the user selects fuel type "<fuel>"
 And the user enters model "<model>"
 And the user enters payload capacity "<payload>"

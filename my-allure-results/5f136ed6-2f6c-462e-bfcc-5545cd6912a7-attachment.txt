@@ -1,0 +1,4 @@
+0 of 3 imported, 3 failed
+Row 2: name can only contain letters and single spaces
+Row 3: User with this email already exists
+Row 4: duplicate email in file; duplicate mobile in file

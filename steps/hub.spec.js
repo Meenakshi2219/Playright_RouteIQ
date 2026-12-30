@@ -11,7 +11,7 @@ let hubPage;
 let loginPage;
 let selectedHub;
 
-Before({tags:'@hub or @onboarding or @fleet'},async ({ page }) => {
+Before({tags:'@hub or @onboarding or @fleet or @users or @roles'},async ({ page }) => {
   hubPage = new HubPage(page);
   loginPage=new LoginPage(page);
 });

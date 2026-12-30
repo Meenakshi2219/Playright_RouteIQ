@@ -2,6 +2,7 @@ const { createBdd } = require('playwright-bdd');
 const FleetPage = require('../pages/FleetPage');
 import { HubPage } from "../pages/HubPage";
 import {LoginPage} from "../pages/LoginPage";
+import { OnboardingPage } from "../pages/OnboardingPage";
  
 const { Given, When, Then, Before } = createBdd();
  
@@ -9,7 +10,7 @@ let fleetPage;
 let hubPage;
 let loginPage;
  
-Before({ tags: '@fleet' }, async ({ page }) => {
+Before({ tags: '@fleet or @roles' }, async ({ page }) => {
     await page.context().clearCookies();
   fleetPage = new FleetPage(page);
    hubPage = new HubPage(page);
@@ -18,16 +19,16 @@ Before({ tags: '@fleet' }, async ({ page }) => {
 
 
  
-Given('the user has completed the organization step', async () => {
-  await fleetPage.completeOrganization();
+Given('the user has completed the organization step', async ({page}) => {
+  await new FleetPage(page).reachFleetStep();
 });
  
 Then('the {string} page should be displayed', async ({}, name) => {
   await fleetPage.verifyPage();
 });
  
-Then('{string} should be marked as the current step', async ({}, stepName) => {
-  await fleetPage.verifyCurrentStep(stepName);
+Then('{string} should be marked as the current step', async ({page}, stepName) => {
+  await new FleetPage(page).verifyCurrentStep(stepName);
 });
  
 Then('the heading {string} should be displayed', async ({}, title) => {
@@ -131,8 +132,8 @@ Then('the user clicks "cancel"', async () => {
 await fleetPage.clickButton('Cancel');
 });
 
-When('the user clicks "Continue to Users & Roles" button', async () => {
-await fleetPage.clickButton('Continue to Users & Roles');
+When('the user clicks "Continue to Users & Roles" button', async ({page}) => {
+await new OnboardingPage(page).goToUsers();
 });
 
 When('the user clicks "Save Vehicle"', async () => {
@@ -148,9 +149,10 @@ When ('the user imports the file {string}',async({},fileName)=>{
   });
 
   When ('the user download the fleet template button',async()=>{
-    await fleetPage.downloadTemplate();
+   await fleetPage.clickdownload();
   });
 
-  Then ('the template file should be downloaded',async()=>{
+  Then ('the template file should be downloaded',async({})=>{
+   
     await fleetPage.verifyTemplateDownloaded();
   });

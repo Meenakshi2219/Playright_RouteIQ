@@ -23,7 +23,7 @@ export class HubPage extends BasePage {
         return this.radios.all();
 
     }
-//Verify hub code is having a value
+
     async verifyHubList(){
         const radios=await this.waitForHubs();
         await expect(this.hubcode).toHaveCount(radios.length);
